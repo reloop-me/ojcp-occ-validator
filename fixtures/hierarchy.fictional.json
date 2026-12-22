@@ -1,0 +1,41 @@
+{
+ "_note": "Fictional hierarchy for tests only. URIs and relations are invented; they are not ESCO data.",
+ "esco": {
+  "releases": [
+   {
+    "release": "v1.2.0",
+    "published": "2024-05-15",
+    "broader": {},
+    "isco": {
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001": "2221",
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000002": "2221",
+     "http://data.europa.eu/esco/occupation/cccccccc-0000-4000-8000-000000000003": "2421"
+    }
+   },
+   {
+    "release": "v1.2.1",
+    "published": "2025-12-10",
+    "broader": {
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000002": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001"
+    },
+    "isco": {
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001": "2221",
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000002": "2221",
+     "http://data.europa.eu/esco/occupation/cccccccc-0000-4000-8000-000000000003": "2421"
+    }
+   }
+  ]
+ },
+ "onet": {
+  "parents": {
+   "29-1141.00": "29-1141",
+   "29-1141": "29-1100",
+   "29-1100": "29-0000"
+  }
+ },
+ "residual": {
+  "https://isco.ilo.org/en/isco-08": [
+   "2619"
+  ]
+ }
+}

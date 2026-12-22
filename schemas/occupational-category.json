@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ojcp-occ-validator/occupational-category.json",
+  "title": "occupationalCategory (OJCP RFC 0016 draft 4, section 7), unofficial",
+  "oneOf": [
+    {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CategoryCode" },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "allOf": [
+        { "contains": { "type": "object", "properties": { "inCodeSet": { "const": "https://www.onetcenter.org/taxonomy/2019/list.html" } } }, "minContains": 0, "maxContains": 3 },
+        { "contains": { "type": "object", "properties": { "inCodeSet": { "const": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12" } } }, "minContains": 0, "maxContains": 3 },
+        { "contains": { "type": "object", "properties": { "inCodeSet": { "const": "https://isco.ilo.org/en/isco-08" } } }, "minContains": 0, "maxContains": 3 }
+      ]
+    },
+    { "type": "string" }
+  ],
+  "$defs": {
+    "CategoryCode": {
+      "type": "object",
+      "required": ["@type", "codeValue", "inCodeSet"],
+      "properties": {
+        "@type": { "type": "string", "const": "CategoryCode" },
+        "codeValue": { "type": "string" },
+        "inCodeSet": { "type": "string", "format": "uri" },
+        "name": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "inCodeSet": { "const": "https://www.onetcenter.org/taxonomy/2019/list.html" } } },
+          "then": { "properties": { "codeValue": { "type": "string", "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$" } } } },
+        { "if": { "properties": { "inCodeSet": { "const": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12" } } },
+          "then": { "properties": { "codeValue": { "type": "string", "pattern": "^http://data\\.europa\\.eu/esco/occupation/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" } } } },
+        { "if": { "properties": { "inCodeSet": { "const": "https://isco.ilo.org/en/isco-08" } } },
+          "then": { "properties": { "codeValue": { "type": "string", "pattern": "^\\d{4}$" } } } }
+      ]
+    }
+  }
+}

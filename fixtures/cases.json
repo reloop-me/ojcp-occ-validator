@@ -1,0 +1,771 @@
+{
+ "_note": "Conformance fixtures for OJCP RFC 0016 draft 4 (unofficial). Fictional data only.",
+ "cases": [
+  {
+   "id": "F01",
+   "rfc": "Affected areas 1",
+   "title": "ESCO-only posting vs O*NET-SOC scope: no crosswalk inference",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://www.onetcenter.org/taxonomy/2019/list.html",
+    "job_families": [
+     "29-1141.00"
+    ]
+   },
+   "expect": {
+    "covered": false
+   }
+  },
+  {
+   "id": "F02",
+   "rfc": "Affected areas 2",
+   "title": "ESCO dotted code as codeValue",
+   "kind": "posting",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2221.2",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "F03",
+   "rfc": "Affected areas 3",
+   "title": "ISCO-08 minor group in a posting",
+   "kind": "posting",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "222",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "F04a",
+   "rfc": "Affected areas 4",
+   "title": "seven entries on one posting",
+   "kind": "posting",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000002",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/cccccccc-0000-4000-8000-000000000003",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2221",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2421",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "29-1141.00",
+      "inCodeSet": "https://www.onetcenter.org/taxonomy/2019/list.html"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "11-1021.00",
+      "inCodeSet": "https://www.onetcenter.org/taxonomy/2019/list.html"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "F04b",
+   "rfc": "Affected areas 4",
+   "title": "four entries in one code set",
+   "kind": "posting",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2221",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2421",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "1221",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2511",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "F05a",
+   "rfc": "Affected areas 5",
+   "title": "ESCO + O*NET for one occupation, ESCO scope",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "29-1141.00",
+      "inCodeSet": "https://www.onetcenter.org/taxonomy/2019/list.html"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12",
+    "job_families": [
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001"
+    ],
+    "taxonomy_release": "v1.2.1"
+   },
+   "expect": {
+    "covered": true
+   }
+  },
+  {
+   "id": "F05b",
+   "rfc": "Affected areas 5",
+   "title": "ESCO + O*NET for one occupation, O*NET scope",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "29-1141.00",
+      "inCodeSet": "https://www.onetcenter.org/taxonomy/2019/list.html"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://www.onetcenter.org/taxonomy/2019/list.html",
+    "job_families": [
+     "29-1100"
+    ]
+   },
+   "expect": {
+    "covered": true
+   }
+  },
+  {
+   "id": "F06a",
+   "rfc": "Affected areas 6",
+   "title": "narrower ESCO occupation, mandate approved in v1.2.1",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000002",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12",
+    "job_families": [
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001"
+    ],
+    "taxonomy_release": "v1.2.1"
+   },
+   "expect": {
+    "covered": true
+   }
+  },
+  {
+   "id": "F06b",
+   "rfc": "Affected areas 6",
+   "title": "same posting, mandate approved in v1.2.0: the relation does not exist there",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000002",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12",
+    "job_families": [
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001"
+    ],
+    "taxonomy_release": "v1.2.0"
+   },
+   "expect": {
+    "covered": false
+   }
+  },
+  {
+   "id": "F07a",
+   "rfc": "Affected areas 7",
+   "title": "entry in an unknown code set is ignored",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "X-1",
+      "inCodeSet": "https://example.invalid/codes"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12",
+    "job_families": [
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001"
+    ],
+    "taxonomy_release": "v1.2.1"
+   },
+   "expect": {
+    "covered": true
+   }
+  },
+  {
+   "id": "F07b",
+   "rfc": "Affected areas 7",
+   "title": "ESCO identifier with another language segment is an unknown code set",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/ro/about-esco/escopedia/escopedia/esco-v12"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12",
+    "job_families": [
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001"
+    ],
+    "taxonomy_release": "v1.2.1"
+   },
+   "expect": {
+    "covered": false
+   }
+  },
+  {
+   "id": "F08",
+   "rfc": "Affected areas 8",
+   "title": "ESCO + the unit group ESCO assigns, ISCO-08 scope",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2221",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://isco.ilo.org/en/isco-08",
+    "job_families": [
+     "2221"
+    ]
+   },
+   "expect": {
+    "covered": true
+   }
+  },
+  {
+   "id": "F09",
+   "rfc": "Affected areas 9",
+   "title": "ESCO-only posting, ISCO-08 scope",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://isco.ilo.org/en/isco-08",
+    "job_families": [
+     "2221"
+    ]
+   },
+   "expect": {
+    "covered": false
+   }
+  },
+  {
+   "id": "F10a",
+   "rfc": "Affected areas 10",
+   "title": "ESCO-only posting, bare ISCO-08 filter: returned (discovery)",
+   "kind": "filter",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     }
+    ]
+   },
+   "filter": [
+    "22"
+   ],
+   "expect": {
+    "returned": true
+   }
+  },
+  {
+   "id": "F10b",
+   "rfc": "Affected areas 10",
+   "title": "ESCO-only posting, qualified ISCO-08 filter: not returned",
+   "kind": "filter",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     }
+    ]
+   },
+   "filter": [
+    {
+     "value": "22",
+     "inCodeSet": "https://isco.ilo.org/en/isco-08"
+    }
+   ],
+   "expect": {
+    "returned": false
+   }
+  },
+  {
+   "id": "F11a",
+   "rfc": "Affected areas 11",
+   "title": "ISCO-08 entry is not the unit group ESCO assigns",
+   "kind": "posting",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2421",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "F11b",
+   "rfc": "Affected areas 11",
+   "title": "first entries in two code sets classify different occupations",
+   "kind": "posting",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/cccccccc-0000-4000-8000-000000000003",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2221",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "F12",
+   "rfc": "Affected areas 12",
+   "title": "ISCO-only posting, ESCO scope",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2221",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12",
+    "job_families": [
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001"
+    ],
+    "taxonomy_release": "v1.2.1"
+   },
+   "expect": {
+    "covered": false
+   }
+  },
+  {
+   "id": "F13a",
+   "rfc": "Affected areas 13",
+   "title": "residual unit group under a disclosed minor group",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2619",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://isco.ilo.org/en/isco-08",
+    "job_families": [
+     "261"
+    ]
+   },
+   "expect": {
+    "covered": false
+   }
+  },
+  {
+   "id": "F13b",
+   "rfc": "Affected areas 13",
+   "title": "residual unit group disclosed exactly",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2619",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://isco.ilo.org/en/isco-08",
+    "job_families": [
+     "2619"
+    ]
+   },
+   "expect": {
+    "covered": true
+   }
+  },
+  {
+   "id": "F14a",
+   "rfc": "Affected areas 14",
+   "title": "ESCO mandate without taxonomy_release",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "29-1141.00",
+      "inCodeSet": "https://www.onetcenter.org/taxonomy/2019/list.html"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12",
+    "job_families": [
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001"
+    ]
+   },
+   "expect": {
+    "covered": false,
+    "rejected": true
+   }
+  },
+  {
+   "id": "F14b",
+   "rfc": "Affected areas 14",
+   "title": "ESCO mandate naming a release the provider does not hold",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "29-1141.00",
+      "inCodeSet": "https://www.onetcenter.org/taxonomy/2019/list.html"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12",
+    "job_families": [
+     "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001"
+    ],
+    "taxonomy_release": "v1.2.9"
+   },
+   "expect": {
+    "covered": false,
+    "rejected": true
+   }
+  },
+  {
+   "id": "F14c",
+   "rfc": "Affected areas 14",
+   "title": "O*NET-SOC mandate carrying taxonomy_release",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "29-1141.00",
+      "inCodeSet": "https://www.onetcenter.org/taxonomy/2019/list.html"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://www.onetcenter.org/taxonomy/2019/list.html",
+    "job_families": [
+     "29-1100"
+    ],
+    "taxonomy_release": "v1.2.1"
+   },
+   "expect": {
+    "covered": false,
+    "rejected": true
+   }
+  },
+  {
+   "id": "F15a",
+   "rfc": "Affected areas 15",
+   "title": "ESCO entry first, O*NET second, v1 mandate",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "29-1141.00",
+      "inCodeSet": "https://www.onetcenter.org/taxonomy/2019/list.html"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://www.onetcenter.org/taxonomy/2019/list.html",
+    "job_families": [
+     "29-1100"
+    ],
+    "version": "v1"
+   },
+   "expect": {
+    "covered": false
+   }
+  },
+  {
+   "id": "F15b",
+   "rfc": "Affected areas 15",
+   "title": "same posting, v2 mandate scoped in O*NET-SOC",
+   "kind": "mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "29-1141.00",
+      "inCodeSet": "https://www.onetcenter.org/taxonomy/2019/list.html"
+     }
+    ]
+   },
+   "mandate": {
+    "taxonomy": "https://www.onetcenter.org/taxonomy/2019/list.html",
+    "job_families": [
+     "29-1100"
+    ]
+   },
+   "expect": {
+    "covered": true
+   }
+  },
+  {
+   "id": "F16",
+   "rfc": "Affected areas 16",
+   "title": "one occupation in three code sets",
+   "kind": "posting",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2221",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "29-1141.00",
+      "inCodeSet": "https://www.onetcenter.org/taxonomy/2019/list.html"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "X01",
+   "rfc": "§3.4 (added)",
+   "title": "same codeValue twice in one code set with different names",
+   "kind": "posting",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2221",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08",
+      "name": "a"
+     },
+     {
+      "@type": "CategoryCode",
+      "codeValue": "2221",
+      "inCodeSet": "https://isco.ilo.org/en/isco-08",
+      "name": "b"
+     }
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "X02",
+   "rfc": "§7 string form (added)",
+   "title": "string form is display only and valid",
+   "kind": "posting",
+   "posting": {
+    "occupationalCategory": "Nurse"
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "id": "X03",
+   "rfc": "§4.4 (added)",
+   "title": "filter match never implies scope: bare ISCO filter returns, ISCO scope does not cover",
+   "kind": "filter_and_mandate",
+   "posting": {
+    "occupationalCategory": [
+     {
+      "@type": "CategoryCode",
+      "codeValue": "http://data.europa.eu/esco/occupation/aaaaaaaa-0000-4000-8000-000000000001",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12"
+     }
+    ]
+   },
+   "filter": [
+    "2221"
+   ],
+   "mandate": {
+    "taxonomy": "https://isco.ilo.org/en/isco-08",
+    "job_families": [
+     "2221"
+    ]
+   },
+   "expect": {
+    "returned": true,
+    "covered": false
+   }
+  }
+ ]
+}

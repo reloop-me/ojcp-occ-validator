@@ -1,0 +1,11 @@
+{
+  "name": "ojcp-occ-validator",
+  "version": "0.2.0",
+  "description": "Unofficial conformance checks for OJCP RFC 0016 draft 4 (ESCO and ISCO-08 occupation code sets).",
+  "license": "Apache-2.0",
+  "main": "lib/index.js",
+  "bin": { "ojcp-occ-validate": "bin/validate.js" },
+  "scripts": { "test": "node --test test/conformance.test.js" },
+  "dependencies": { "ajv": "^8.17.1" },
+  "engines": { "node": ">=18" }
+}
